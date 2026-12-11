@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Word Flasher">
+<meta name="description" content="Turn your message into a big, readable, one-word-at-a-time display.">
+<title>Word Flasher</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<main id="setup">
+<header><img src="./icon-192.png" alt="" width="46" height="46"><span>ONE WORD AT A TIME</span></header>
+<h1>Word Flasher</h1>
+<p class="intro">Get your message across the room.</p>
+<form id="form">
+<label for="message">Your message</label>
+<textarea id="message" rows="4" placeholder="Type here or tap the mic on your keyboard." enterkeyhint="done"></textarea>
+<div class="settings">
+<div class="speed"><label for="speed">Seconds per word</label><output for="speed" id="rate">0.8 s</output><input type="range" id="speed" min="0.3" max="3" step="0.1" value="0.8"></div>
+<fieldset><legend>Text color</legend><div class="palette">
+<label><input type="radio" name="color" value="white" checked><span class="white">White</span></label>
+<label><input type="radio" name="color" value="yellow"><span class="yellow">Yellow</span></label>
+<label><input type="radio" name="color" value="green"><span class="green">Green</span></label>
+<label><input type="radio" name="color" value="red"><span class="red">Red</span></label>
+</div></fieldset>
+<div class="options">
+<label><input id="loop" type="checkbox" checked> Loop playback</label>
+<label><input id="manual" type="checkbox"> Tap to advance</label>
+</div></div>
+<button type="submit" id="start">Start display <span aria-hidden="true">▶</span></button>
+<p id="error" role="alert" hidden>Enter a message to start.</p>
+</form>
+<footer>Messages are saved on this device, never sent anywhere by Word Flasher.</footer>
+</main>
+<section id="display" aria-label="Word display" hidden>
+<div id="stage"><bdi id="word"></bdi></div>
+<button type="button" id="reveal" aria-label="Show controls" aria-expanded="false" aria-controls="panel">•••</button>
+<div id="panel" aria-label="Playback controls" hidden>
+<div class="panel-top"><span id="progress"></span><button type="button" id="hide">Hide controls</button></div>
+<div class="transport">
+<button type="button" id="previous">Previous</button><button type="button" id="pause">Pause</button><button type="button" id="next">Next</button>
+<button type="button" id="restart">Restart</button><button type="button" id="edit">Edit message</button>
+</div>
+</div>
+<div id="hint" aria-hidden="true"></div>
+</section>
+</body></html>
